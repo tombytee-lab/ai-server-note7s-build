@@ -34,7 +34,7 @@ android {
 
   defaultConfig {
     applicationId = "com.server.edge.gallery"
-    minSdk = 31
+    minSdk = 29
     targetSdk = 35
     versionCode = 27
     versionName = "1.0.12"

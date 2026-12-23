@@ -6,6 +6,7 @@ on:
     branches: [ "main" ]
     paths:
       - 'Android/**'
+      - '.github/workflows/build_android.yaml'
   pull_request:
     branches: [ "main" ]
     paths:
@@ -20,10 +21,22 @@ jobs:
         working-directory: ./Android/src
     steps:
       - name: Checkout the source code
-        uses: actions/checkout@v3
-      - uses: actions/setup-java@v4
+        uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Build
-        run: ./gradlew assembleRelease
+          cache: 'gradle'
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+      - name: Build Release APKs
+        run: ./gradlew :app:assembleRelease
+      - name: Verify APK outputs
+        run: ls -lh app/build/outputs/apk/release/
+      - name: Upload Release APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-server-note7s-android10-apks
+          path: Android/src/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
