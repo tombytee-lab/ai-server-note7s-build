@@ -1,0 +1,24 @@
+Mobile Server — Android 10 / Redmi Note 7S Edition
+https://github.com/tombytee-lab/ai-server-note7s-build
+
+Fork maintained by:
+  Shubham Kumar Prusty (@TomBytee)
+  GitHub: https://github.com/TomBytee
+
+Modifications in this fork (under the Apache License, Version 2.0):
+  - Added Android 10 (API 29) installation and runtime compatibility fixes
+    (lowered minSdk from 31 to 29, guarded POST_NOTIFICATIONS checks on API < 33).
+  - Improved GitHub Actions build and release workflows.
+  - Refined the launcher icon assets and updated project documentation.
+
+Upstream attributions:
+  - techjarves/mobile-server
+    https://github.com/techjarves/mobile-server
+    Added the embedded Ktor OpenAI-compatible server, Cloudflare/ngrok tunneling
+    support, and Gradle ABI splits.
+
+  - Google AI Edge Gallery
+    https://github.com/google-ai-edge/gallery
+    Copyright 2025 Google LLC
+    Licensed under the Apache License, Version 2.0
+    http://www.apache.org/licenses/LICENSE-2.0

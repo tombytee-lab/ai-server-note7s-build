@@ -3,14 +3,14 @@ To build specialized agents that go beyond our provided demos, you can fine-tune
 
 ## Clone the Repository
 ```shell
-git clone git@github.com:google-ai-edge/gallery.git
+git clone https://github.com/tombytee-lab/ai-server-note7s-build.git
 ```
 
 This will create a local copy of the repository.
 
 ## Define Your Action Type 
 
-In [Actions.kt](Android/src/app/src/main/java/com/google/ai/edge/gallery/customtasks/mobileactions/Actions.kt), add a new entry to the `ActionType` enum and create a class that extends `Action` to define your specific function name, icon, and parameters.
+In [Actions.kt](Android/src/app/src/main/java/com/server/edge/gallery/customtasks/mobileactions/Actions.kt), add a new entry to the `ActionType` enum and create a class that extends `Action` to define your specific function name, icon, and parameters.
 
 ```kotlin
 enum class ActionType {
